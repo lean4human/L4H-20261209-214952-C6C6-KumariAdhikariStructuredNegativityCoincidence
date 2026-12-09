@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ be an integer and let $\\rho$ be a density matrix on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$, so $\\rho$ is positive semidefinite and $\\operatorname{tr}(\\rho)=1$. Use the product basis and take the partial transpose on subsystem $B$.",
+      "id": "dimension-and-density",
+      "lean_fragment": "def KumariAdhikari.IsDensity {d : ℕ} (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d\\ge 2$ be an integer and let $\\rho$ be a density matrix on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$, so $\\rho$ is positive semidefinite and $\\operatorname{tr}(\\rho)=1$. Use the product basis and take the partial transpose on subsystem $B$.\n\n$$\n(\\rho^{T_B})_{(i,j),(k,\\ell)}=\\rho_{(i,\\ell),(k,j)}.\n$$",
+      "id": "second-factor-partial-transpose",
+      "lean_fragment": "def KumariAdhikari.partialTransposeB {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun (i, j) (k, l) => ρ (i, l) (k, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q(\\rho)$ count the strictly negative eigenvalues of $\\rho^{T_B}$ with multiplicity.",
+      "id": "strict-negative-eigenvalue-multiplicity",
+      "lean_fragment": "noncomputable def KumariAdhikari.eigenvalues {d : ℕ}\n    (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Multiset ℝ :=\n  if h : A.IsHermitian then Finset.univ.val.map h.eigenvalues else 0\n\n/-- The number of strictly negative eigenvalues, counted with multiplicity. -/\nnoncomputable def KumariAdhikari.negCount {d : ℕ}\n    (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℕ :=\n  ((KumariAdhikari.eigenvalues A).filter (fun x => x < 0)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use equation (6) for $N$, with the sum counted with multiplicity.\n$$\nN(\\rho)=\\frac{2}{d-1}\\sum_{\\lambda_i(\\rho^{T_B})<0}\n  \\bigl|\\lambda_i(\\rho^{T_B})\\bigr|.\n$$",
+      "id": "negativity-equation-6",
+      "lean_fragment": "noncomputable def KumariAdhikari.negativity (d : ℕ)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  (2 / ((d : ℝ) - 1)) * (((KumariAdhikari.eigenvalues (KumariAdhikari.partialTransposeB ρ)).filter\n    (fun x => x < 0)).map abs).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The structural physical approximation of the partial transpose is given by equation (7).\n$$\n\\widetilde{\\rho}=\\frac{d}{d^3+1}I_{d^2}+\\frac{1}{d^3+1}\\rho^{T_B}.\n$$",
+      "id": "spa-equation-7",
+      "lean_fragment": "noncomputable def KumariAdhikari.spaPT {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  ((d : ℂ) / ((d : ℂ) ^ 3 + 1)) • 1 +\n    (1 / ((d : ℂ) ^ 3 + 1)) • KumariAdhikari.partialTransposeB ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation (9) defines structured negativity, where $\\lambda_{\\min}$ is the least eigenvalue.\n$$\nN_S(\\rho)=d(d^3+1)\\max\\left\\{\\frac{d}{d^3+1}\n  -\\lambda_{\\min}(\\widetilde{\\rho}),\\,0\\right\\}.\n$$",
+      "id": "structured-negativity-equation-9",
+      "lean_fragment": "noncomputable def KumariAdhikari.leastEigenvalue {d : ℕ}\n    (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  sInf {x | x ∈ KumariAdhikari.eigenvalues A}\n\n/-- Equation (9), with K = d(d^3 + 1). -/\nnoncomputable def KumariAdhikari.structuredNegativity (d : ℕ)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  ((d : ℝ) * ((d : ℝ) ^ 3 + 1)) *\n    max ((d : ℝ) / ((d : ℝ) ^ 3 + 1) - KumariAdhikari.leastEigenvalue (KumariAdhikari.spaPT ρ)) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $N(\\rho)=N_S(\\rho)$ hold for every such $d$ and $\\rho$ satisfying $q(\\rho)=d(d-1)/2$?",
+      "id": "universal-coincidence-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n    2 ≤ d → KumariAdhikari.IsDensity ρ →\n      KumariAdhikari.negCount (KumariAdhikari.partialTransposeB ρ) = d * (d - 1) / 2 →\n      KumariAdhikari.negativity d ρ = KumariAdhikari.structuredNegativity d ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9642cd35d8e04fcfc8f22a0c764048d39b7b7538",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete universal implication using the paper’s equations (6), (7), and (9), with strict negativity and multiplicity made explicit.",
+      "credit": "Anu Kumari and Satyabrata Adhikari state the conjecture in arXiv:2209.03909v1. The formal refutation is credited to the fixed TrureTuring result separately from the conjecture.",
+      "motivation": "The conjecture asks whether an eigenvalue count determines when two entanglement measures, one based on a sum and one on a minimum eigenvalue, agree for equal local dimensions.",
+      "statement": "Must $N(\\rho)=N_S(\\rho)$ hold for every such $d$ and $\\rho$ satisfying $q(\\rho)=d(d-1)/2$?\n\nUse equation (6) for $N$, with the sum counted with multiplicity.\n$$\nN(\\rho)=\\frac{2}{d-1}\\sum_{\\lambda_i(\\rho^{T_B})<0}\n  \\bigl|\\lambda_i(\\rho^{T_B})\\bigr|.\n$$\n\nThe structural physical approximation of the partial transpose is given by equation (7).\n$$\n\\widetilde{\\rho}=\\frac{d}{d^3+1}I_{d^2}+\\frac{1}{d^3+1}\\rho^{T_B}.\n$$\n\nEquation (9) defines structured negativity, where $\\lambda_{\\min}$ is the least eigenvalue.\n$$\nN_S(\\rho)=d(d^3+1)\\max\\left\\{\\frac{d}{d^3+1}\n  -\\lambda_{\\min}(\\widetilde{\\rho}),\\,0\\right\\}.\n$$",
+      "title": "Kumari–Adhikari’s conjecture on coincidence of negativity and structured negativity"
+    },
+    "zh": {
+      "contribution": "冻结目标按式 (6)、(7)、(9) 表述等局部维数密度矩阵上的全称蕴含，并严格按重数计算负特征值个数。",
+      "credit": "Anu Kumari 与 Satyabrata Adhikari 在 2022 年预印本的摘要和结论提出猜想。形式化否证归于独立登记的 TrureTuring 固定声明。",
+      "motivation": "猜想问负特征值的个数能否保证负性和结构化负性相等。前者使用负特征值绝对值之和，后者使用近似矩阵的最小特征值。",
+      "statement": "对每个这样的 $d$ 和 $\\rho$，若 $q(\\rho)=d(d-1)/2$，是否必有 $N(\\rho)=N_S(\\rho)$？\n\n负性 $N$ 采用式 (6) 的归一化，求和按重数计。\n$$\nN(\\rho)=\\frac{2}{d-1}\\sum_{\\lambda_i(\\rho^{T_B})<0}\n  \\bigl|\\lambda_i(\\rho^{T_B})\\bigr|.\n$$\n\n部分转置的结构物理近似由式 (7) 给出。\n$$\n\\widetilde{\\rho}=\\frac{d}{d^3+1}I_{d^2}+\\frac{1}{d^3+1}\\rho^{T_B}.\n$$\n\n结构化负性由式 (9) 定义，其中 $\\lambda_{\\min}$ 表示最小特征值。\n$$\nN_S(\\rho)=d(d^3+1)\\max\\left\\{\\frac{d}{d^3+1}\n  -\\lambda_{\\min}(\\widetilde{\\rho}),\\,0\\right\\}.\n$$",
+      "title": "Kumari–Adhikari 关于负性与结构化负性相等的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-214952-C6C6-KumariAdhikariStructuredNegativityCoincidence",
+  "review_scope": {
+    "boundary_cases": "The guard d ≥ 2 makes the normalization denominator positive and ensures a nonempty spectrum. A zero eigenvalue never contributes to q. Multiplicity is retained, and the natural-number count formula divides an even product.",
+    "correspondence": {
+      "conclusion": "Under the stated count, the conjecture asserts equality of the two measures. The target expresses the positive universal implication and supports a proof of its negation.",
+      "correspondence": "The English and Chinese statements reproduce the same hypothesis and conclusion. The frozen Lean implements the spectral sum, second-factor transposition, affine approximation, finite-spectrum minimum and real cutoff.",
+      "definitions": "Equations (6), (7), and (9) define the measures and the intermediate SPA matrix. The p. 4 definition of q and the indexing in (28) identify the strictly negative spectral count.",
+      "hypotheses": "For each natural dimension d ≥ 2 and each complex density matrix on the equal-dimensional product space, require exactly d(d−1)/2 strictly negative eigenvalues after transposing the second factor, counted with multiplicity.",
+      "reviewer": "site-review-XuBWEn_Zy-lJGw-UONuxtAXxvYPfItiBV7pDm6SJBqs",
+      "scope": "The frozen target records the conjecture stated by the authors in 2022. Equation (32) is a known bound and the strictness observation before Example 1 concerns equality in that scaled bound outside the prescribed count.",
+      "source_statement": "The abstract on p. 1 and § V on p. 7 of arXiv:2209.03909v1 state the same conjecture. § IV.A on p. 5 discusses that equality before Example 1."
+    },
+    "dependencies": "The frozen target directly imports Mathlib.Analysis.Matrix.PosDef. Its definitions use the Mathlib Hermitian spectrum and finite matrix operations. The TrureTuring import is in the separate proof file.",
+    "domains": "The product-basis indices are Fin d × Fin d over ℂ, giving d² matrix rows and columns. Positive semidefiniteness with unit trace includes pure and mixed density matrices.",
+    "nonvacuity": "The fixed upstream refutation contains a trace-one rank-one density matrix at d = 3 with the required count of three. It certifies both measure values for that admissible matrix.",
+    "preparer": "site-publication-9642cd35d8e04fcfc8f22a0c764048d39b7b7538",
+    "reviewer": "site-review-XuBWEn_Zy-lJGw-UONuxtAXxvYPfItiBV7pDm6SJBqs",
+    "source_sha256": "e0c2f06e3432df3ceded7dd54bea019eb3d193319ff8d30895a9064c6e9410cc",
+    "target_digest": "f7568781aa65aac218795e88f8d1a7cf49fca3234b1d767b4c71bbcef43b6c55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anu Kumari",
+      "Satyabrata Adhikari"
+    ],
+    "locator": "arXiv:2209.03909v1, p. 1 Abstract and p. 7 § V Conclusion (continued). The measures are defined by equations (6), (7), and (9) on pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Kumari and Adhikari state the conjecture in the abstract and conclusion. Their equation (32) gives a one-sided bound, and § IV.A gives examples comparing the two measures.",
+    "revision": "9642cd35d8e04fcfc8f22a0c764048d39b7b7538",
+    "sha256": "e0c2f06e3432df3ceded7dd54bea019eb3d193319ff8d30895a9064c6e9410cc"
+  },
+  "source_digest": "e0c2f06e3432df3ceded7dd54bea019eb3d193319ff8d30895a9064c6e9410cc",
+  "sources": {
+    "README.md": {
+      "sha256": "e0c2f06e3432df3ceded7dd54bea019eb3d193319ff8d30895a9064c6e9410cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\n\nopen Matrix\nopen scoped ComplexOrder\n\n/-- Partial transposition on the second tensor factor. -/\ndef KumariAdhikari.partialTransposeB {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun (i, j) (k, l) => ρ (i, l) (k, j)\n\n/-- A density matrix is positive semidefinite and has trace one. -/\ndef KumariAdhikari.IsDensity {d : ℕ} (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- Hermitian eigenvalues with multiplicity: one entry for each vector of the\nMathlib orthonormal eigenbasis. The non-Hermitian extension is the empty multiset. -/\nnoncomputable def KumariAdhikari.eigenvalues {d : ℕ}\n    (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Multiset ℝ :=\n  if h : A.IsHermitian then Finset.univ.val.map h.eigenvalues else 0\n\n/-- The number of strictly negative eigenvalues, counted with multiplicity. -/\nnoncomputable def KumariAdhikari.negCount {d : ℕ}\n    (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℕ :=\n  ((KumariAdhikari.eigenvalues A).filter (fun x => x < 0)).card\n\n/-- Equation (6), using its sum over the negative partial-transpose eigenvalues. -/\nnoncomputable def KumariAdhikari.negativity (d : ℕ)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  (2 / ((d : ℝ) - 1)) * (((KumariAdhikari.eigenvalues (KumariAdhikari.partialTransposeB ρ)).filter\n    (fun x => x < 0)).map abs).sum\n\n/-- Equation (7): the structural physical approximation of partial transposition. -/\nnoncomputable def KumariAdhikari.spaPT {d : ℕ}\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  ((d : ℂ) / ((d : ℂ) ^ 3 + 1)) • 1 +\n    (1 / ((d : ℂ) ^ 3 + 1)) • KumariAdhikari.partialTransposeB ρ\n\n/-- The least Hermitian eigenvalue, expressed as the infimum of the finite spectrum.\nThe empty-spectrum extension is irrelevant for density matrices with d at least two. -/\nnoncomputable def KumariAdhikari.leastEigenvalue {d : ℕ}\n    (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  sInf {x | x ∈ KumariAdhikari.eigenvalues A}\n\n/-- Equation (9), with K = d(d^3 + 1). -/\nnoncomputable def KumariAdhikari.structuredNegativity (d : ℕ)\n    (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℝ :=\n  ((d : ℝ) * ((d : ℝ) ^ 3 + 1)) *\n    max ((d : ℝ) / ((d : ℝ) ^ 3 + 1) - KumariAdhikari.leastEigenvalue (KumariAdhikari.spaPT ρ)) 0\n\n/-- The Kumari–Adhikari conjecture, arXiv:2209.03909v1, abstract and conclusion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n    2 ≤ d → KumariAdhikari.IsDensity ρ →\n      KumariAdhikari.negCount (KumariAdhikari.partialTransposeB ρ) = d * (d - 1) / 2 →\n      KumariAdhikari.negativity d ρ = KumariAdhikari.structuredNegativity d ρ\n",
+    "state": "preparing",
+    "target_digest": "f7568781aa65aac218795e88f8d1a7cf49fca3234b1d767b4c71bbcef43b6c55"
+  },
+  "target_id": "proposition"
+}

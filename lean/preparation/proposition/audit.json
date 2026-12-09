@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is excluded because the normalization 2/(d−1) requires d−1 to be positive. Dimension two is included.",
+      "clause": "dimension-and-density",
+      "conclusion": "This clause fixes the objects for which the later eigenvalue-count condition is tested and the equality of the measures is requested.",
+      "definitions": "The matrix rows and columns use Fin d × Fin d as the indices of the product basis. IsDensity requires positive semidefiniteness and trace one.",
+      "dependencies": "The type and predicate use Mathlib complex matrices, Matrix.PosSemidef and Matrix.trace, with the dimension guard recorded in wishpool_target_prop.",
+      "hypotheses": "The universal statement supplies 2 ≤ d and IsDensity ρ as implications. Pure states and mixed states both satisfy the density predicate when positive semidefinite with unit trace.",
+      "nonvacuity": "The fixed upstream result supplies a positive semidefinite trace-one state at d = 3 and establishes the specified eigenvalue count for that state.",
+      "quantifiers": "The conjecture quantifies over every natural d with 2 ≤ d and every density matrix on the resulting equal-dimensional bipartite complex space.",
+      "scope_and_credit": "The equal local dimensions come from the original conjecture on pp. 1 and 7 of Kumari and Adhikari’s 2022 preprint. The density predicate spells out the conventional meaning of their density operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries are preserved. When the second-factor indices coincide, the formula preserves the entry, as the tensor-factor transpose requires.",
+      "clause": "second-factor-partial-transpose",
+      "conclusion": "The same second-factor partial transpose is used as input to negCount, negativity and the SPA formula, so all three operations share the paper’s choice of subsystem.",
+      "definitions": "The output entry at (i,j),(k,l) is the input entry at (i,l),(k,j). This is the entry form of the paper’s I ⊗ T on the second tensor factor.",
+      "dependencies": "The definition uses product indices and matrix entry evaluation. Hermiticity for spectral arguments follows from the input density matrix being Hermitian and the entry formula preserving that property.",
+      "hypotheses": "The definition acts on complex square matrices indexed by Fin d × Fin d. It is applied to the density matrix in the target.",
+      "nonvacuity": "The construction applies to all entries of the nonempty product basis when d is at least two. The upstream d = 3 density state satisfies these hypotheses.",
+      "quantifiers": "For each density matrix and for every pair of product-basis row and column indices, the partial transpose changes the entry by interchanging the second-factor indices.",
+      "scope_and_credit": "The product-basis formula spells out Kumari and Adhikari’s I ⊗ T in equation (7) on p. 2 and their explicit identification of subsystem B in § IV.A on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded by the strict filter and repeated negative values are each counted. A state with q = 0 cannot meet the count hypothesis for d ≥ 2.",
+      "clause": "strict-negative-eigenvalue-multiplicity",
+      "conclusion": "The count has type ℕ and is compared with d(d−1)/2 as the antecedent of the equality claim.",
+      "definitions": "Finset.univ.val.map h.eigenvalues produces a multiset with one real value per indexed eigenvector. Filtering it by x < 0 and taking its cardinality gives q.",
+      "dependencies": "The multiset and its cardinality use Mathlib’s indexed Hermitian eigenvalues. The non-Hermitian branch of the total definition is outside the spectral inputs for this clause.",
+      "hypotheses": "A density matrix is Hermitian by positive semidefiniteness, and partial transposition preserves Hermiticity. Thus the Hermitian branch of eigenvalues supplies the spectrum used in the conjecture.",
+      "nonvacuity": "In the fixed upstream two-qutrit witness the indexed spectrum has three strictly negative occurrences, including two occurrences of −2/9.",
+      "quantifiers": "For each admissible state, every occurrence of an eigenvalue in the Hermitian spectrum of its partial transpose contributes one count if its value is negative.",
+      "scope_and_credit": "The definition of q between equations (27) and (28) on p. 4 and the indexed negative-eigenvalue sum in Kumari and Adhikari’s (28) support the multiplicity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the prefactor is 2, zero eigenvalues contribute nothing, and multiple occurrences of a negative value each supply an absolute-value summand.",
+      "clause": "negativity-equation-6",
+      "conclusion": "The computed real-valued negativity is the left side of the conjectured equality. The definition uses the spectral expression printed in equation (6).",
+      "definitions": "Lean filters the partial-transpose multiset by x < 0, applies absolute value to each remaining entry, sums them, and multiplies by 2/((d : ℝ)−1).",
+      "dependencies": "The expression uses the earlier Hermitian eigenvalue multiset and partialTransposeB, followed by real absolute values and a multiset sum.",
+      "hypotheses": "The positive dimension guard makes the real denominator d−1 nonzero. The second-factor partial transpose of a density matrix supplies a Hermitian spectrum.",
+      "nonvacuity": "The fixed upstream d = 3 witness meets the dimension, density and count hypotheses and has negativity 8/9 with the frozen normalization.",
+      "quantifiers": "For every admissible dimension and density matrix, equation (6) takes the sum over all strictly negative eigenvalue occurrences of the partial transpose.",
+      "scope_and_credit": "Equation (6) on p. 2 of the fixed preprint supplies this normalization. The trace-norm expression in the same equation describes the same measure and is outside the requested equality as a separate proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has both indices in Fin d × Fin d, and therefore has size d² by d² at every allowed d, including the smallest allowed dimension.",
+      "clause": "spa-equation-7",
+      "conclusion": "The resulting Hermitian matrix is the argument whose least eigenvalue enters structured negativity in equation (9).",
+      "definitions": "The scalar d/(d³+1) multiplies the identity of size d², and 1/(d³+1) multiplies the second-factor partial transpose. Lean adds the resulting matrices.",
+      "dependencies": "The construction uses the matrix identity, complex scalar multiplication, addition and the preceding definition of the second-factor partial transpose.",
+      "hypotheses": "The target requires d ≥ 2, so d³+1 is positive. Both coefficients are real-valued complex scalars and preserve Hermiticity of the two summands.",
+      "nonvacuity": "The same formula applies to the fixed upstream d = 3 witness. Its two scalar coefficients are 3/28 and 1/28.",
+      "quantifiers": "For every dimension and input density matrix in the conjecture, the SPA–PT expression is evaluated on the same bipartite system.",
+      "scope_and_credit": "The affine SPA–PT matrix is equation (7) on pp. 2–3 of Kumari and Adhikari’s preprint. The separate experimental and entanglement-monotone claims are outside this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the threshold λ_min = d/(d³+1) the cutoff returns zero, and above the threshold it also returns zero. A repeated least eigenvalue has the same finite infimum.",
+      "clause": "structured-negativity-equation-9",
+      "conclusion": "The resulting structured negativity is the right side of the equality, with the factor and zero cutoff exactly as in equation (9).",
+      "definitions": "Lean takes the infimum of the nonempty finite Hermitian spectrum, then multiplies max(d/(d³+1) minus that eigenvalue, 0) by K = d(d³+1).",
+      "dependencies": "The minimum uses the finite Hermitian eigenvalue spectrum of spaPT, followed by a real infimum, maximum and multiplication. On the stated domain, the finite nonempty spectrum attains its infimum.",
+      "hypotheses": "Dimension d ≥ 2 makes the product basis nonempty. The Hermitian density matrix, its Hermitian partial transpose and the real SPA coefficients ensure a nonempty Hermitian spectrum for the approximation.",
+      "nonvacuity": "The fixed upstream witness has smallest SPA eigenvalue 23/252 at d = 3 and evaluates the structured negativity formula to 4/3.",
+      "quantifiers": "For each admissible d and ρ, structured negativity takes the least eigenvalue of that state’s SPA–PT matrix and returns one real value.",
+      "scope_and_credit": "The cutoff and scaling constant come from equation (9) and the line defining K immediately below it on p. 3 of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product of consecutive dimensions is even, so natural-number division by two gives exactly the count in the paper. At d = 2 the required count is one.",
+      "clause": "universal-coincidence-conjecture",
+      "conclusion": "The target claims N(ρ)=N_S(ρ) under the specified count. Equation (32) contributes only the lower bound for N_S at that count.",
+      "definitions": "The predicate uses the frozen definitions of density, second-factor partial transpose, strict negative count, equation (6) negativity and equation (9) structured negativity.",
+      "dependencies": "The positive target depends only on the Mathlib-based definitions in the frozen Lean file. The later disproof cites the separately fixed TrureTuring theorem.",
+      "hypotheses": "The hypotheses are d ≥ 2, positive semidefiniteness with trace one, and exactly d(d−1)/2 strictly negative partial-transpose eigenvalue occurrences.",
+      "nonvacuity": "The fixed upstream result exhibits an admissible pure state at d = 3 with q = 3, N = 8/9 and N_S = 4/3, giving a direct refutation of the universal claim.",
+      "quantifiers": "The claim universally quantifies over both the natural dimension d and the complex product-basis matrix ρ for that d.",
+      "scope_and_credit": "Kumari and Adhikari state the conjecture in the abstract and conclusion of the 2022 preprint. TrureTuring’s separate upstream result supplies the formal disproof of that conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c0f5d3ff574bb6e90b7e09199e089fe67b1f747fe2e8b52bf89fd7a79b73976",
+  "repository": "lean4human/L4H-20261209-214952-C6C6-KumariAdhikariStructuredNegativityCoincidence",
+  "reviewer_operation": "site-review-XuBWEn_Zy-lJGw-UONuxtAXxvYPfItiBV7pDm6SJBqs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 1 abstract and p. 7 conclusion of arXiv:2209.03909v1 give the same sufficient-count conjecture, and p. 5 § IV.A repeats its equality case. The frozen manuscript and Lean retain the dimension and density domain, the second-factor transpose, the strictly negative count with multiplicity, and the definitions from equations (6), (7), and (9). The fixed target asks for equality under exactly that count over all admissible dimensions and states. Equation (32) is a one-sided bound under this hypothesis. The discussion of strictness of the scaled bound and the paper’s examples have separate scopes. The TrureTuring theorem addresses the negation of the same universal claim.",
+  "source_digest": "e0c2f06e3432df3ceded7dd54bea019eb3d193319ff8d30895a9064c6e9410cc",
+  "target_id": "proposition"
+}
