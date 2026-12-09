@@ -24,6 +24,30 @@
           "value": "该猜想检验仅凭负特征值个数，能否判定基于负特征值之和的纠缠度量与基于最小特征值的度量相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The guard d ≥ 2 makes the normalization denominator positive and ensures a nonempty spectrum. A zero eigenvalue never contributes to q. Multiplicity is retained, and the natural-number count formula divides an even product.",
+        "correspondence": {
+          "conclusion": "Under the stated count, the conjecture asserts equality of the two measures. The target expresses the positive universal implication and supports a proof of its negation.",
+          "correspondence": "The English and Chinese statements reproduce the same hypothesis and conclusion. The frozen Lean implements the spectral sum, second-factor transposition, affine approximation, finite-spectrum minimum and real cutoff.",
+          "definitions": "Equations (6), (7), and (9) define the measures and the intermediate SPA matrix. The p. 4 definition of q and the indexing in (28) identify the strictly negative spectral count.",
+          "hypotheses": "For each natural dimension d ≥ 2 and each complex density matrix on the equal-dimensional product space, require exactly d(d−1)/2 strictly negative eigenvalues after transposing the second factor, counted with multiplicity.",
+          "reviewer": "site-review-XuBWEn_Zy-lJGw-UONuxtAXxvYPfItiBV7pDm6SJBqs",
+          "scope": "The frozen target records the conjecture stated by the authors in 2022. Equation (32) is a known bound and the strictness observation before Example 1 concerns equality in that scaled bound outside the prescribed count.",
+          "source_statement": "The abstract on p. 1 and § V on p. 7 of arXiv:2209.03909v1 state the same conjecture. § IV.A on p. 5 discusses that equality before Example 1."
+        },
+        "dependencies": "The frozen target directly imports Mathlib.Analysis.Matrix.PosDef. Its definitions use the Mathlib Hermitian spectrum and finite matrix operations. The TrureTuring import is in the separate proof file.",
+        "domains": "The product-basis indices are Fin d × Fin d over ℂ, giving d² matrix rows and columns. Positive semidefiniteness with unit trace includes pure and mixed density matrices.",
+        "evidence": {
+          "audit_sha256": "c19a5b139ac425c77972cb4af7f0081d15ac38e34776caed322fb9e7b94de449",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c0f5d3ff574bb6e90b7e09199e089fe67b1f747fe2e8b52bf89fd7a79b73976"
+        },
+        "nonvacuity": "The fixed upstream refutation contains a trace-one rank-one density matrix at d = 3 with the required count of three. It certifies both measure values for that admissible matrix.",
+        "preparer": "site-publication-9642cd35d8e04fcfc8f22a0c764048d39b7b7538",
+        "reviewer": "site-review-XuBWEn_Zy-lJGw-UONuxtAXxvYPfItiBV7pDm6SJBqs",
+        "source_sha256": "e0c2f06e3432df3ceded7dd54bea019eb3d193319ff8d30895a9064c6e9410cc",
+        "target_digest": "f7568781aa65aac218795e88f8d1a7cf49fca3234b1d767b4c71bbcef43b6c55"
+      },
       "source": {
         "authors": [
           "Anu Kumari",
@@ -35,7 +59,7 @@
         "revision": "9642cd35d8e04fcfc8f22a0c764048d39b7b7538",
         "sha256": "e0c2f06e3432df3ceded7dd54bea019eb3d193319ff8d30895a9064c6e9410cc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7568781aa65aac218795e88f8d1a7cf49fca3234b1d767b4c71bbcef43b6c55"
     }
   }
