@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-214952-C6C6-KumariAdhikariStructuredNegativityCoincidence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Must $N(\\rho)=N_S(\\rho)$ hold for every such $d$ and $\\rho$ satisfying $q(\\rho)=d(d-1)/2$?\n\nUse equation (6) for $N$, with the sum counted with multiplicity.\n$$\nN(\\rho)=\\frac{2}{d-1}\\sum_{\\lambda_i(\\rho^{T_B})<0}\n  \\bigl|\\lambda_i(\\rho^{T_B})\\bigr|.\n$$\n\nThe structural physical approximation of the partial transpose is given by equation (7).\n$$\n\\widetilde{\\rho}=\\frac{d}{d^3+1}I_{d^2}+\\frac{1}{d^3+1}\\rho^{T_B}.\n$$\n\nEquation (9) defines structured negativity, where $\\lambda_{\\min}$ is the least eigenvalue.\n$$\nN_S(\\rho)=d(d^3+1)\\max\\left\\{\\frac{d}{d^3+1}\n  -\\lambda_{\\min}(\\widetilde{\\rho}),\\,0\\right\\}.\n$$",
+          "title": "Kumari–Adhikari’s conjecture on coincidence of negativity and structured negativity",
+          "value": "The conjecture asks whether the number of negative eigenvalues alone suffices to conclude equality between a sum-based entanglement measure and one based on the least eigenvalue."
+        },
+        "zh": {
+          "statement": "对每个这样的 $d$ 和 $\\rho$，若 $q(\\rho)=d(d-1)/2$，是否必有 $N(\\rho)=N_S(\\rho)$？\n\n负性 $N$ 采用式 (6) 的归一化，求和按重数计。\n$$\nN(\\rho)=\\frac{2}{d-1}\\sum_{\\lambda_i(\\rho^{T_B})<0}\n  \\bigl|\\lambda_i(\\rho^{T_B})\\bigr|.\n$$\n\n部分转置的结构物理近似由式 (7) 给出。\n$$\n\\widetilde{\\rho}=\\frac{d}{d^3+1}I_{d^2}+\\frac{1}{d^3+1}\\rho^{T_B}.\n$$\n\n结构化负性由式 (9) 定义，其中 $\\lambda_{\\min}$ 表示最小特征值。\n$$\nN_S(\\rho)=d(d^3+1)\\max\\left\\{\\frac{d}{d^3+1}\n  -\\lambda_{\\min}(\\widetilde{\\rho}),\\,0\\right\\}.\n$$",
+          "title": "Kumari–Adhikari 关于负性与结构化负性相等的猜想",
+          "value": "该猜想检验仅凭负特征值个数，能否判定基于负特征值之和的纠缠度量与基于最小特征值的度量相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anu Kumari",
+          "Satyabrata Adhikari"
+        ],
+        "locator": "arXiv:2209.03909v1, p. 1 Abstract and p. 7 § V Conclusion (continued). The measures are defined by equations (6), (7), and (9) on pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Kumari and Adhikari state the conjecture in the abstract and conclusion. Their equation (32) gives a one-sided bound, and § IV.A gives examples comparing the two measures.",
+        "revision": "9642cd35d8e04fcfc8f22a0c764048d39b7b7538",
+        "sha256": "e0c2f06e3432df3ceded7dd54bea019eb3d193319ff8d30895a9064c6e9410cc"
+      },
+      "state": "preparing",
+      "target_digest": "f7568781aa65aac218795e88f8d1a7cf49fca3234b1d767b4c71bbcef43b6c55"
+    }
+  }
 }
